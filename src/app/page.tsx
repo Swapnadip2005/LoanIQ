@@ -78,14 +78,16 @@ const Page = () => {
         loanAmountRequested: Number(formData.loanAmountRequested),
         loanTerm: Number(formData.loanTerm),
         interestRate: Number(formData.interestRate),
-        loanHistory, 
-        defaultRisk, 
-        coApplicant: formData.coApplicant === "Yes" ? 1 : 0, 
+        loanHistory,
+        defaultRisk,
+        coApplicant: formData.coApplicant === "Yes" ? 1 : 0,
         transactionFrequency,
       };
 
       // Backend
-      const response = await fetch("http://127.0.0.1:5000/predict", {
+      const API_BASE_URL =
+        process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:5000";
+      const response = await fetch(`${API_BASE_URL}/predict`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -111,7 +113,10 @@ const Page = () => {
       <div className="max-w-7xl w-full p-6 bg-gray-50 rounded-lg shadow-md">
         <h1 className="text-3xl font-bold text-gray-800 mb-8 text-center">
           Loan Approval Predicter
-          <p className="text-sm font-meidum">(It predicts whether an applicant&apos;s profile is relevant to be granted for loan or not)</p>
+          <p className="text-sm font-meidum">
+            (It predicts whether an applicant&apos;s profile is relevant to be
+            granted for loan or not)
+          </p>
         </h1>
         <form className="space-y-6" onSubmit={handleSubmit}>
           {/* Gender, Age, City/Town */}
